@@ -6,7 +6,7 @@
 
 Report cards count right answers, but they cannot see why a student chose them. Taproot asks for the answer, the reason and how sure the student is, then uses a Bayesian network over a map of prerequisite concepts and documented misconceptions to find the sensible but mistaken idea underneath. It repairs that root with a predict-first Conflict Lab, a bridging analogy, a fresh transfer question and Sprout, a seedling the student has to teach, all in the browser and with no accounts.
 
-**Prototype:** https://sagarrsharmaa.github.io/taproot/ · **Demo video:** <VIDEO_URL> · **Write-up:** [docs/WRITEUP.md](docs/WRITEUP.md)
+**Prototype:** https://sagarrsharmaa.github.io/taproot/ · **Demo video:** https://drive.google.com/file/d/1uL2oHnXvF_q9Fr56XXDnHg11YFsQ8Vmx/view?usp=drive_link · **Write-up:** [docs/WRITEUP.md](docs/WRITEUP.md)
 
 Built for ConstructEd 2026 (App/Software Development; Machine Learning/AI Workflow).
 

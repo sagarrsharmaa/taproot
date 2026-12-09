@@ -2,7 +2,7 @@
 
 ### Grades show the leaves. Taproot finds the roots.
 
-**Prototype:** https://sagarrsharmaa.github.io/taproot/ · **Code:** https://github.com/sagarrsharmaa/taproot · **Demo video:** <VIDEO_URL>
+**Prototype:** https://sagarrsharmaa.github.io/taproot/ · **Code:** https://github.com/sagarrsharmaa/taproot · **Demo video:** https://drive.google.com/file/d/1uL2oHnXvF_q9Fr56XXDnHg11YFsQ8Vmx/view?usp=drive_link
 
 **ConstructEd 2026.** Tracks: App/Software Development; Machine Learning/AI Workflow. Themes: Understand & Diagnose (primary), Explain & Explore, Support & Empower.
 
