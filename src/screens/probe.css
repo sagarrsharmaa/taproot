@@ -1,0 +1,69 @@
+/* ===== Probe screen (prefix .pb-) — component styles live in components/probe/probe-parts.css ===== */
+.pb-page {
+  max-width: 840px;
+  padding-top: var(--s-6);
+  padding-bottom: var(--s-7);
+  min-height: 60vh;
+}
+@media (max-width: 640px) {
+  .pb-page { padding-top: var(--s-4); padding-left: var(--s-3); padding-right: var(--s-3); }
+}
+
+.pb-question { position: relative; }
+.pb-question h2[tabindex='-1']:focus { outline: none; box-shadow: none; }
+.pb-question__foot {
+  margin: var(--s-4) 0 0;
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.pb-welcome {
+  margin-bottom: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--leaf-wash);
+  border: 1px solid color-mix(in srgb, var(--leaf) 25%, transparent);
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+.pb-welcome strong { color: var(--forest); }
+
+.pb-resuming {
+  text-align: center;
+  color: var(--muted);
+  padding: var(--s-8) 0;
+  opacity: 0;
+  animation: tr-fade-up var(--t-med) var(--ease) 350ms forwards;
+}
+
+/* Notices: unknown domain, empty domain, error */
+.pb-notice { padding: var(--s-7) var(--s-6); text-align: left; }
+.pb-notice__emoji { font-size: 2.4rem; display: block; margin-bottom: var(--s-3); }
+.pb-notice__title { font-size: var(--fs-2xl); margin-top: var(--s-2); }
+.pb-notice__id { color: var(--root); overflow-wrap: anywhere; }
+.pb-notice .row { margin-top: var(--s-5); }
+.pb-notice__list { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; gap: var(--s-3); }
+.pb-notice__domain {
+  --pb-accent: var(--leaf);
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--line);
+  border-left: 5px solid var(--pb-accent);
+  background: var(--surface-2);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform var(--t-fast) var(--ease), border-color var(--t-fast);
+}
+.pb-notice__domain:hover { color: var(--ink); transform: translateX(3px); border-color: var(--line-strong); border-left-color: var(--pb-accent); }
+.pb-notice__domain-emoji { font-size: 1.5rem; }
+.pb-notice__domain-name { display: block; font-weight: 650; }
+.pb-notice__domain-subject { display: block; font-size: var(--fs-xs); color: var(--muted); }
+.pb-notice__arrow { margin-left: auto; color: var(--muted); }
+@media (max-width: 640px) {
+  .pb-notice { padding: var(--s-5) var(--s-4); }
+  .pb-notice__title { font-size: var(--fs-xl); }
+}

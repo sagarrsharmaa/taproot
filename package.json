@@ -1,0 +1,43 @@
+{
+  "name": "taproot",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Taproot — find the root of what you don't understand. A three-tier, Bayesian misconception diagnostic with conflict labs and a teach-back protégé.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "evaluate": "tsx scripts/evaluate.ts",
+    "video": "tsx scripts/demo-video/make-video.mts",
+    "screenshots": "tsx scripts/demo-video/screenshots.mts",
+    "writeup:pdf": "tsx scripts/writeup-pdf.mts",
+    "package": "zsh scripts/package-submission.sh"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^31.0.1",
+    "marked": "^18.4.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Taproot — find the root of what you don’t understand</title>
+    <meta
+      name="description"
+      content="Grades measure accuracy, not understanding. Taproot asks why and how sure, finds the sensible-but-mistaken idea underneath with a Bayesian diagnosis, then repairs it with interactive Conflict Labs and a teach-back protégé. Free, offline, no accounts."
+    />
+    <meta name="theme-color" content="#f6f1e7" />
+    <meta name="color-scheme" content="light" />
+    <meta name="application-name" content="Taproot" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Open Graph / link previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Taproot" />
+    <meta property="og:title" content="Taproot — grades show the leaves, Taproot finds the roots" />
+    <meta
+      property="og:description"
+      content="A three-tier misconception diagnostic: answer, reason, confidence. Taproot traces right-answer-wrong-reason down to its root, then repairs it with Conflict Labs and teach-back. Runs entirely in your browser."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Taproot — find the root of what you don’t understand" />
+    <meta
+      name="twitter:description"
+      content="Grades measure accuracy, not understanding. Taproot finds the misconception underneath, and helps repair it."
+    />
+
+    <!-- Paint the paper background before the stylesheet arrives (matches --bg in tokens.css). -->
+    <style>
+      html { background: #f6f1e7; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="font-family: system-ui, sans-serif; max-width: 36em; margin: 4em auto; padding: 0 1em; color: #1d2a22">
+        Taproot runs entirely in your browser, so it needs JavaScript. Please enable it and reload the page.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

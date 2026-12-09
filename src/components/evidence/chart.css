@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Chart kit (shared by Evidence + Teacher) — prefix .ck-
+   ========================================================================== */
+
+.ck-axis { font-family: var(--font-body); font-size: 11.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.ck-axis-title { font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--ink-soft); }
+.ck-note { font-family: var(--font-body); font-size: 11.5px; font-style: italic; fill: var(--ink-soft); }
+.ck-region { font-family: var(--font-body); font-size: 11.5px; font-style: italic; fill: var(--muted); }
+.ck-quad { font-family: var(--font-body); font-size: 12px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.ck-label { font-family: var(--font-body); font-size: 12.5px; font-weight: 650; fill: var(--ink); }
+.ck-value { font-family: var(--font-body); font-size: 12px; font-weight: 650; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.ck-quad--good { fill: var(--forest); }
+.ck-quad--bad { fill: color-mix(in srgb, var(--c-misconception) 70%, var(--ink)); }
+.ck-quad--neutral { fill: var(--ink-soft); }
+.ck-halo { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+
+/* Tooltip */
+.ck-tip {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  min-width: 160px;
+  max-width: 280px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  box-shadow: var(--shadow-2);
+  padding: 8px 10px;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.ck-tip__title { display: flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink); font-size: var(--fs-sm); margin-bottom: 2px; }
+.ck-tip__row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ck-tip__row strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.ck-tip__muted { color: var(--muted); }
+.ck-tip__hint { margin-top: 4px; color: var(--muted); font-style: italic; }
+.ck-linekey, .ck-markerkey { flex: none; display: inline-block; vertical-align: middle; }
+
+/* Legends */
+.ck-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--fs-sm); color: var(--ink-soft); margin: 0 0 var(--s-2); padding: 0; list-style: none; }
+.ck-legend li { display: inline-flex; align-items: center; gap: 6px; }
+
+/* Data-table twin */
+.ck-table { margin-top: var(--s-3); font-size: var(--fs-sm); }
+.ck-table > summary {
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-weight: 600;
+  width: fit-content;
+  border-radius: var(--r-sm);
+  padding: 2px 4px;
+  margin-left: -4px;
+}
+.ck-table > summary:hover { color: var(--ink); }
+.ck-table__scroll { overflow-x: auto; margin-top: var(--s-2); }
+.ck-table table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.ck-table th, .ck-table td { text-align: right; padding: 5px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ck-table th:first-child { text-align: left; }
+.ck-table thead th { color: var(--muted); font-weight: 650; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; }
+.ck-table tbody th { font-weight: 600; color: var(--ink); }
+
+/* Measured chart wrappers must never be widened by their own SVG (ResizeObserver feedback). */
+.ev-pipe__plot, .ev-chart__plot, .td-scatter__plot, .ev-gibbs { min-width: 0; max-width: 100%; overflow-x: clip; }

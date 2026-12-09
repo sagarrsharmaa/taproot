@@ -1,0 +1,72 @@
+/* BridgeCard. Prefix: rpr-bridge */
+.rpr-bridge { display: grid; gap: var(--s-4); }
+.rpr-bridge__recap {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--bg-deep);
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+.rpr-bridge__recap strong { color: var(--ink); }
+
+.rpr-bridge__card {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: center;
+  padding: var(--s-6);
+  border-radius: var(--r-lg);
+  background: linear-gradient(135deg, var(--root-wash), var(--leaf-wash));
+  border: 1px solid color-mix(in srgb, var(--root) 25%, transparent);
+  box-shadow: var(--shadow-1);
+}
+@media (max-width: 760px) {
+  .rpr-bridge__card { grid-template-columns: minmax(0, 1fr); padding: var(--s-5); gap: var(--s-3); }
+  .rpr-bridge__art-wrap { max-width: 200px; }
+}
+.rpr-bridge__art { display: block; width: 100%; height: auto; }
+.rpr-bridge__arc,
+.rpr-bridge__deck {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: rpr-bridge-draw 900ms var(--ease) 150ms forwards;
+}
+.rpr-bridge__deck { animation-delay: 0ms; animation-duration: 600ms; }
+.rpr-bridge__cable { opacity: 0; animation: tr-fade-up 300ms var(--ease) forwards; }
+@keyframes rpr-bridge-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .rpr-bridge__arc, .rpr-bridge__deck { animation: none; stroke-dashoffset: 0; }
+  .rpr-bridge__cable { animation: none; opacity: 1; }
+}
+
+.rpr-bridge__body .eyebrow { display: inline-flex; align-items: center; gap: 6px; }
+.rpr-bridge__body h2 { margin: var(--s-2) 0 var(--s-3); font-size: var(--fs-2xl); }
+.rpr-bridge__text { font-size: var(--fs-lg); line-height: 1.6; color: var(--ink); }
+
+.rpr-bridge__why {
+  padding: var(--s-5) var(--s-6);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}
+@media (max-width: 760px) {
+  .rpr-bridge__why { padding: var(--s-5); }
+}
+.rpr-bridge__why h2 { margin: var(--s-2) 0 var(--s-4); font-size: var(--fs-xl); }
+.rpr-bridge__voice {
+  margin: 0 0 var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border-left: 4px solid var(--root);
+  background: var(--root-wash);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+}
+.rpr-bridge__voice p { margin: 0; font-family: var(--font-display); font-size: var(--fs-lg); font-style: italic; color: var(--ink); }
+.rpr-bridge__voice footer { margin-top: var(--s-1); font-size: var(--fs-sm); color: var(--ink-soft); }
+.rpr-bridge__explain { color: var(--ink-soft); line-height: 1.65; max-width: 75ch; }
+.rpr-bridge__sources { margin-top: var(--s-4); font-size: var(--fs-sm); color: var(--ink-soft); }
+.rpr-bridge__sources summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); width: fit-content; border-radius: var(--r-sm); }
+.rpr-bridge__sources summary:hover { color: var(--ink); }
+.rpr-bridge__sources ul { margin: var(--s-2) 0 0; padding-left: var(--s-5); }
+.rpr-bridge__sources li + li { margin-top: var(--s-1); }

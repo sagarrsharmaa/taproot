@@ -1,0 +1,89 @@
+/* Taproot design tokens — use these variables everywhere; never hard-code colors. */
+:root {
+  /* Surfaces */
+  --bg: #f6f1e7;            /* warm paper */
+  --bg-deep: #efe7d6;       /* slightly deeper paper for bands */
+  --surface: #fffdf8;       /* cards */
+  --surface-2: #faf6ee;     /* nested cards / inputs */
+  --soil: #2a2017;          /* dark "underground" sections */
+  --soil-2: #3a2c20;
+  --soil-ink: #f3e9d8;      /* text on soil */
+
+  /* Ink */
+  --ink: #1d2a22;
+  --ink-soft: #46564c;
+  --muted: #5e6b63;         /* ≥ 4.5:1 on every paper/surface/wash token (WCAG AA body text) */
+  --line: #e3dccd;
+  --line-strong: #cfc5b1;
+
+  /* Brand */
+  --forest: #1f3d2b;
+  --leaf: #3f8f5a;
+  --leaf-light: #8fd18a;
+  --leaf-wash: #e6f3e4;
+  --root: #c8924f;          /* roots / taproot highlight */
+  --root-light: #e8c48a;
+  --root-wash: #f7ead6;
+  /* Text-safe brand tones: --leaf / --root are fills; use these for TEXT (≥ 4.5:1 on paper). */
+  --leaf-ink: #2e7547;
+  --root-ink: #8a5a24;
+
+  /* Response classes (use these for every chart/legend) */
+  --c-mastery: #3f8f5a;
+  --c-fragile: #d99a2b;
+  --c-false-positive: #9b59b6;
+  --c-misconception: #d1495b;
+  --c-gap: #7a8a99;
+  --c-mastery-wash: #e6f3e4;
+  --c-fragile-wash: #fbf0d9;
+  --c-false-positive-wash: #f1e6f6;
+  --c-misconception-wash: #fbe5e8;
+  --c-gap-wash: #eceff2;
+
+  /* Domains */
+  --d-physics: #2f6fdb;
+  --d-math: #d9822b;
+  --d-biology: #2a9d8f;
+
+  /* Type */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.15rem;
+  --fs-xl: 1.45rem;
+  --fs-2xl: 1.9rem;
+  --fs-3xl: 2.6rem;
+  --fs-4xl: clamp(2.6rem, 6vw, 4.4rem);
+
+  /* Space (4px grid) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  /* Shape & depth */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(29, 42, 34, 0.06), 0 1px 1px rgba(29, 42, 34, 0.04);
+  --shadow-2: 0 6px 18px rgba(29, 42, 34, 0.08), 0 2px 4px rgba(29, 42, 34, 0.05);
+  --shadow-3: 0 18px 48px rgba(29, 42, 34, 0.14);
+  /* Solid ring: ≥ 3:1 against paper, surface AND soil (WCAG 1.4.11). */
+  --focus: 0 0 0 3px var(--leaf);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 140ms;
+  --t-med: 260ms;
+
+  --maxw: 1120px;
+}

@@ -1,0 +1,119 @@
+/* Sprout avatar — idle sway, blink, growth + expression transitions. Prefix: rpr-sa */
+.rpr-sa {
+  display: block;
+  overflow: visible;
+  max-width: 100%;
+  height: auto;
+}
+
+.rpr-sa__sway {
+  transform-box: view-box;
+  transform-origin: 80px 147px;
+  animation: rpr-sa-sway 4.6s ease-in-out infinite alternate;
+}
+.rpr-sa__tilt {
+  transform-box: view-box;
+  transform-origin: 80px 147px;
+  transition: transform var(--t-med) var(--ease);
+}
+.rpr-sa--confused .rpr-sa__tilt { transform: rotate(-5deg); }
+
+.rpr-sa__eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rpr-sa-blink 5.2s infinite;
+}
+.rpr-sa.is-thinking .rpr-sa__eyes { animation-duration: 2.6s; }
+
+.rpr-sa__grow {
+  transform-box: view-box;
+  transform-origin: 80px 92px;
+  animation: rpr-sa-grow 760ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.rpr-sa__pop {
+  transform-box: view-box;
+  transform-origin: 80px 120px;
+  animation: rpr-sa-pop 420ms var(--ease) both;
+}
+
+.rpr-sa__leaf { transform-box: view-box; }
+.rpr-sa__leaf--l { transform-origin: 80px 77px; animation: rpr-sa-flutter-l 3.4s ease-in-out infinite alternate; }
+.rpr-sa__leaf--r { transform-origin: 80px 77px; animation: rpr-sa-flutter-r 3.8s ease-in-out infinite alternate; }
+.rpr-sa__leaf--l2 { transform-origin: 80px 62px; animation: rpr-sa-flutter-l 3s ease-in-out infinite alternate; }
+.rpr-sa__leaf--r2 { transform-origin: 80px 62px; animation: rpr-sa-flutter-r 3.2s ease-in-out infinite alternate; }
+.rpr-sa__flower {
+  transform-box: view-box;
+  transform-origin: 80px 31px;
+  animation: rpr-sa-bloom 900ms cubic-bezier(0.3, 1.6, 0.5, 1) both, rpr-sa-spin 18s linear 900ms infinite;
+}
+
+.rpr-sa__roots path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: rpr-sa-draw 900ms var(--ease) forwards;
+}
+
+.rpr-sa__q { animation: rpr-sa-bob 2.4s ease-in-out infinite; }
+.rpr-sa__drop { animation: rpr-sa-drip 2.2s ease-in-out infinite; }
+.rpr-sa__spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rpr-sa-twinkle 1.6s ease-in-out infinite both;
+}
+.rpr-sa--delighted .rpr-sa__tilt { animation: rpr-sa-hop 700ms var(--ease) 2; }
+
+@keyframes rpr-sa-sway { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+@keyframes rpr-sa-blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.12); }
+  97% { transform: scaleY(1); }
+}
+@keyframes rpr-sa-grow {
+  from { transform: scale(0.35); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes rpr-sa-pop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.04); }
+  100% { transform: none; }
+}
+@keyframes rpr-sa-flutter-l { from { transform: rotate(2deg); } to { transform: rotate(-4deg); } }
+@keyframes rpr-sa-flutter-r { from { transform: rotate(-2deg); } to { transform: rotate(4deg); } }
+@keyframes rpr-sa-bloom {
+  from { transform: scale(0) rotate(-40deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes rpr-sa-spin { to { transform: rotate(360deg); } }
+@keyframes rpr-sa-draw { to { stroke-dashoffset: 0; } }
+@keyframes rpr-sa-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes rpr-sa-drip {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(3px); opacity: 0.25; }
+}
+@keyframes rpr-sa-twinkle {
+  0%, 100% { transform: scale(0.4); opacity: 0.2; }
+  50% { transform: scale(1); opacity: 1; }
+}
+@keyframes rpr-sa-hop {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rpr-sa__sway,
+  .rpr-sa__eyes,
+  .rpr-sa__leaf,
+  .rpr-sa__q,
+  .rpr-sa__drop,
+  .rpr-sa--delighted .rpr-sa__tilt {
+    animation: none !important;
+  }
+  .rpr-sa__flower { animation: none !important; }
+  .rpr-sa__spark { animation: none !important; opacity: 0.9; }
+  .rpr-sa__roots path { animation: none !important; stroke-dashoffset: 0; }
+}
+
+.rpr-sa-mini { display: block; flex: none; }

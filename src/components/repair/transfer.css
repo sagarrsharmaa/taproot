@@ -1,0 +1,55 @@
+/* TransferCheck feedback. Prefix: rpr-tc */
+.rpr-tc__feedback {
+  padding: var(--s-6);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+}
+@media (max-width: 640px) {
+  .rpr-tc__feedback { padding: var(--s-4); }
+}
+.rpr-tc__feedback.is-pass { border-color: color-mix(in srgb, var(--leaf) 35%, transparent); background: linear-gradient(160deg, var(--leaf-wash), var(--surface) 60%); }
+.rpr-tc__feedback.is-miss { border-color: color-mix(in srgb, var(--root) 30%, transparent); background: linear-gradient(160deg, var(--root-wash), var(--surface) 60%); }
+.rpr-tc__feedback-head { display: flex; gap: var(--s-4); align-items: flex-start; }
+.rpr-tc__badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--leaf);
+  animation: rpr-lab-pop 500ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.is-miss .rpr-tc__badge { background: var(--root); }
+.rpr-tc__class { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.rpr-tc__title { font-size: var(--fs-xl); margin: var(--s-1) 0 var(--s-2); outline: none; }
+.rpr-tc__title:focus-visible { box-shadow: var(--focus); }
+.rpr-tc__feedback-head p { margin: 0; }
+
+.rpr-tc__key {
+  display: grid;
+  gap: var(--s-2);
+  margin: var(--s-4) 0 0;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.rpr-tc__key div { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: var(--s-3); }
+.rpr-tc__key dt { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--leaf-ink); padding-top: 3px; }
+.rpr-tc__key dd { margin: 0; font-weight: 550; }
+@media (max-width: 480px) {
+  .rpr-tc__key div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}
+.rpr-tc__explain { margin-top: var(--s-4); color: var(--ink-soft); line-height: 1.6; }
+.rpr-tc__actions { margin-top: var(--s-5); display: flex; justify-content: flex-end; }
+@media (max-width: 560px) {
+  .rpr-tc__actions .tr-btn { width: 100%; }
+}
+@keyframes rpr-lab-pop {
+  from { transform: scale(0.2); }
+  to { transform: none; }
+}

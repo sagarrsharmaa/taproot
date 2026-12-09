@@ -1,0 +1,1703 @@
+{
+  "generatedAt": "2026-12-09T12:23:28.945Z",
+  "isPlaceholder": false,
+  "config": {
+    "studentsPerDomain": 300,
+    "maxItems": 12,
+    "seed": 2026,
+    "notes": "Simulated learners with a known hidden state, sampled from the engine's generative model (300 per subject, seed 2026). **Adaptive** = the engine default (information-gain selection, early stopping; curves hold the final diagnosis after an early stop). **Fixed** = the same items in content order; **random** = a seeded random order. A misconception counts as found when P(held) ≥ 0.5; precision, recall and F1 are pooled over learners. The grade-vs-understanding correlation scores the **same** 12 answers (a coverage-balanced fixed form) both ways. False positives and hidden strugglers describe the class rather than the engine, so they are measured on that 12-item form in a simulated **taught** class (2000 correlated, heterogeneous learners per subject); the engine-prior population resembles pre-instruction learners. Robustness under model mismatch and a classroom pilot plan are in docs/EVALUATION.md."
+  },
+  "perDomain": [
+    {
+      "domainId": "math",
+      "recoveryCurve": [
+        {
+          "items": 0,
+          "adaptive": 0.1408,
+          "fixed": 0.1408,
+          "random": 0.1408
+        },
+        {
+          "items": 1,
+          "adaptive": 0.278,
+          "fixed": 0.2055,
+          "random": 0.2826
+        },
+        {
+          "items": 2,
+          "adaptive": 0.4108,
+          "fixed": 0.3151,
+          "random": 0.3925
+        },
+        {
+          "items": 3,
+          "adaptive": 0.5643,
+          "fixed": 0.4146,
+          "random": 0.4807
+        },
+        {
+          "items": 4,
+          "adaptive": 0.6344,
+          "fixed": 0.426,
+          "random": 0.5343
+        },
+        {
+          "items": 6,
+          "adaptive": 0.7501,
+          "fixed": 0.4348,
+          "random": 0.6377
+        },
+        {
+          "items": 8,
+          "adaptive": 0.8164,
+          "fixed": 0.4675,
+          "random": 0.7228
+        },
+        {
+          "items": 10,
+          "adaptive": 0.8585,
+          "fixed": 0.5583,
+          "random": 0.7615
+        },
+        {
+          "items": 12,
+          "adaptive": 0.896,
+          "fixed": 0.5789,
+          "random": 0.8168
+        }
+      ],
+      "summary": {
+        "misconceptionPrecision": 0.9152,
+        "misconceptionRecall": 0.8776,
+        "misconceptionF1": 0.896,
+        "conceptMasteryAccuracy": 0.9038,
+        "traditionalVsTruthR": 0.6538,
+        "taprootVsTruthR": 0.829,
+        "falsePositiveShare": 0.3104,
+        "hiddenStrugglerShare": 0.1064,
+        "meanItemsAsked": 11.7067,
+        "brier": 0.0667,
+        "top1RootCauseAccuracy": 0.9
+      },
+      "calibration": [
+        {
+          "predicted": 0.05,
+          "observed": 0.036,
+          "n": 1277
+        },
+        {
+          "predicted": 0.15,
+          "observed": 0.1714,
+          "n": 315
+        },
+        {
+          "predicted": 0.25,
+          "observed": 0.1711,
+          "n": 76
+        },
+        {
+          "predicted": 0.35,
+          "observed": 0.2333,
+          "n": 30
+        },
+        {
+          "predicted": 0.45,
+          "observed": 0.2174,
+          "n": 23
+        },
+        {
+          "predicted": 0.55,
+          "observed": 0.6364,
+          "n": 33
+        },
+        {
+          "predicted": 0.65,
+          "observed": 0.7143,
+          "n": 35
+        },
+        {
+          "predicted": 0.75,
+          "observed": 0.7925,
+          "n": 53
+        },
+        {
+          "predicted": 0.85,
+          "observed": 0.8814,
+          "n": 177
+        },
+        {
+          "predicted": 0.95,
+          "observed": 0.9574,
+          "n": 681
+        }
+      ]
+    },
+    {
+      "domainId": "physics",
+      "recoveryCurve": [
+        {
+          "items": 0,
+          "adaptive": 0.5075,
+          "fixed": 0.5075,
+          "random": 0.5075
+        },
+        {
+          "items": 1,
+          "adaptive": 0.608,
+          "fixed": 0.5873,
+          "random": 0.571
+        },
+        {
+          "items": 2,
+          "adaptive": 0.6909,
+          "fixed": 0.6319,
+          "random": 0.6348
+        },
+        {
+          "items": 3,
+          "adaptive": 0.7314,
+          "fixed": 0.6448,
+          "random": 0.6679
+        },
+        {
+          "items": 4,
+          "adaptive": 0.7867,
+          "fixed": 0.7354,
+          "random": 0.6978
+        },
+        {
+          "items": 6,
+          "adaptive": 0.8579,
+          "fixed": 0.7463,
+          "random": 0.7624
+        },
+        {
+          "items": 8,
+          "adaptive": 0.9011,
+          "fixed": 0.8088,
+          "random": 0.8124
+        },
+        {
+          "items": 10,
+          "adaptive": 0.9318,
+          "fixed": 0.8125,
+          "random": 0.8492
+        },
+        {
+          "items": 12,
+          "adaptive": 0.9473,
+          "fixed": 0.8472,
+          "random": 0.868
+        }
+      ],
+      "summary": {
+        "misconceptionPrecision": 0.9465,
+        "misconceptionRecall": 0.9481,
+        "misconceptionF1": 0.9473,
+        "conceptMasteryAccuracy": 0.8371,
+        "traditionalVsTruthR": 0.3966,
+        "taprootVsTruthR": 0.5944,
+        "falsePositiveShare": 0.3919,
+        "hiddenStrugglerShare": 0.0286,
+        "meanItemsAsked": 11.0433,
+        "brier": 0.0431,
+        "top1RootCauseAccuracy": 0.93
+      },
+      "calibration": [
+        {
+          "predicted": 0.05,
+          "observed": 0.0265,
+          "n": 1017
+        },
+        {
+          "predicted": 0.15,
+          "observed": 0.1221,
+          "n": 131
+        },
+        {
+          "predicted": 0.25,
+          "observed": 0.1944,
+          "n": 36
+        },
+        {
+          "predicted": 0.35,
+          "observed": 0.2,
+          "n": 20
+        },
+        {
+          "predicted": 0.45,
+          "observed": 0.3889,
+          "n": 18
+        },
+        {
+          "predicted": 0.55,
+          "observed": 0.6087,
+          "n": 23
+        },
+        {
+          "predicted": 0.65,
+          "observed": 0.65,
+          "n": 20
+        },
+        {
+          "predicted": 0.75,
+          "observed": 0.74,
+          "n": 50
+        },
+        {
+          "predicted": 0.85,
+          "observed": 0.8871,
+          "n": 124
+        },
+        {
+          "predicted": 0.95,
+          "observed": 0.9792,
+          "n": 961
+        }
+      ]
+    },
+    {
+      "domainId": "biology",
+      "recoveryCurve": [
+        {
+          "items": 0,
+          "adaptive": 0.5353,
+          "fixed": 0.5353,
+          "random": 0.5353
+        },
+        {
+          "items": 1,
+          "adaptive": 0.5922,
+          "fixed": 0.5956,
+          "random": 0.6016
+        },
+        {
+          "items": 2,
+          "adaptive": 0.692,
+          "fixed": 0.6565,
+          "random": 0.6757
+        },
+        {
+          "items": 3,
+          "adaptive": 0.7505,
+          "fixed": 0.6667,
+          "random": 0.7159
+        },
+        {
+          "items": 4,
+          "adaptive": 0.8245,
+          "fixed": 0.6748,
+          "random": 0.7512
+        },
+        {
+          "items": 6,
+          "adaptive": 0.8908,
+          "fixed": 0.7823,
+          "random": 0.827
+        },
+        {
+          "items": 8,
+          "adaptive": 0.9307,
+          "fixed": 0.8213,
+          "random": 0.874
+        },
+        {
+          "items": 10,
+          "adaptive": 0.9509,
+          "fixed": 0.8757,
+          "random": 0.9062
+        },
+        {
+          "items": 12,
+          "adaptive": 0.9628,
+          "fixed": 0.8844,
+          "random": 0.9235
+        }
+      ],
+      "summary": {
+        "misconceptionPrecision": 0.9624,
+        "misconceptionRecall": 0.9633,
+        "misconceptionF1": 0.9628,
+        "conceptMasteryAccuracy": 0.8818,
+        "traditionalVsTruthR": 0.3767,
+        "taprootVsTruthR": 0.615,
+        "falsePositiveShare": 0.4508,
+        "hiddenStrugglerShare": 0.0236,
+        "meanItemsAsked": 9.3533,
+        "brier": 0.0309,
+        "top1RootCauseAccuracy": 0.9833
+      },
+      "calibration": [
+        {
+          "predicted": 0.05,
+          "observed": 0.0186,
+          "n": 966
+        },
+        {
+          "predicted": 0.15,
+          "observed": 0.1733,
+          "n": 75
+        },
+        {
+          "predicted": 0.25,
+          "observed": 0.1818,
+          "n": 11
+        },
+        {
+          "predicted": 0.35,
+          "observed": 0.4,
+          "n": 5
+        },
+        {
+          "predicted": 0.45,
+          "observed": 0.4286,
+          "n": 7
+        },
+        {
+          "predicted": 0.55,
+          "observed": 0.4286,
+          "n": 7
+        },
+        {
+          "predicted": 0.65,
+          "observed": 0.5,
+          "n": 10
+        },
+        {
+          "predicted": 0.75,
+          "observed": 0.75,
+          "n": 12
+        },
+        {
+          "predicted": 0.85,
+          "observed": 0.8696,
+          "n": 46
+        },
+        {
+          "predicted": 0.95,
+          "observed": 0.9781,
+          "n": 961
+        }
+      ]
+    }
+  ],
+  "headline": {
+    "f1At8Adaptive": 0.8827,
+    "f1At8Fixed": 0.6992,
+    "falsePositiveShare": 0.3844,
+    "hiddenStrugglerShare": 0.0529,
+    "top1RootCauseAccuracy": 0.9378,
+    "traditionalVsTruthR": 0.4757,
+    "taprootVsTruthR": 0.6795
+  },
+  "robustness": {
+    "description": "Each condition simulates learners whose behaviour or population differs from what the engine assumes; the engine always diagnoses with its default parameters. f1 arrays are misconception F1 after [8, 12] items per policy (balanced = 12-item coverage-balanced fixed form). The matched row reuses the first learners of the main run, and conditions that keep the engine population use the same learners, so differences are paired.",
+    "studentsPerDomain": 100,
+    "checkpoints": [
+      8,
+      12
+    ],
+    "conditions": [
+      {
+        "id": "matched",
+        "label": "Matched model",
+        "description": "Learners are drawn from, and answer by, exactly the model the engine assumes (reference row).",
+        "perDomain": [
+          {
+            "domainId": "math",
+            "f1": {
+              "adaptive": [
+                0.7993,
+                0.8916
+              ],
+              "fixed": [
+                0.4601,
+                0.586
+              ],
+              "random": [
+                0.7173,
+                0.818
+              ],
+              "balanced": [
+                0.7657,
+                0.8325
+              ]
+            },
+            "precision": 0.8972,
+            "recall": 0.8862,
+            "brier": 0.0664,
+            "ece": 0.0224,
+            "conceptMasteryAccuracy": 0.8946,
+            "top1RootCauseAccuracy": 0.89,
+            "taprootVsTruthR": 0.826,
+            "traditionalVsTruthR": 0.5451,
+            "meanItemsAsked": 11.69,
+            "hiddenStrugglersCaught": 1
+          },
+          {
+            "domainId": "physics",
+            "f1": {
+              "adaptive": [
+                0.902,
+                0.9525
+              ],
+              "fixed": [
+                0.8137,
+                0.8681
+              ],
+              "random": [
+                0.801,
+                0.8531
+              ],
+              "balanced": [
+                0.884,
+                0.9091
+              ]
+            },
+            "precision": 0.9621,
+            "recall": 0.9431,
+            "brier": 0.0421,
+            "ece": 0.0186,
+            "conceptMasteryAccuracy": 0.8429,
+            "top1RootCauseAccuracy": 0.92,
+            "taprootVsTruthR": 0.6137,
+            "traditionalVsTruthR": 0.405,
+            "meanItemsAsked": 11.03,
+            "hiddenStrugglersCaught": 0
+          },
+          {
+            "domainId": "biology",
+            "f1": {
+              "adaptive": [
+                0.9265,
+                0.9682
+              ],
+              "fixed": [
+                0.8266,
+                0.9047
+              ],
+              "random": [
+                0.8617,
+                0.9206
+              ],
+              "balanced": [
+                0.8805,
+                0.9262
+              ]
+            },
+            "precision": 0.9749,
+            "recall": 0.9615,
+            "brier": 0.0268,
+            "ece": 0.0192,
+            "conceptMasteryAccuracy": 0.88,
+            "top1RootCauseAccuracy": 0.99,
+            "taprootVsTruthR": 0.506,
+            "traditionalVsTruthR": 0.2508,
+            "meanItemsAsked": 9.39,
+            "hiddenStrugglersCaught": 0
+          }
+        ],
+        "mean": {
+          "f1": {
+            "adaptive": [
+              0.8759,
+              0.9374
+            ],
+            "fixed": [
+              0.7001,
+              0.7863
+            ],
+            "random": [
+              0.7933,
+              0.8639
+            ],
+            "balanced": [
+              0.8434,
+              0.8893
+            ]
+          },
+          "precision": 0.9447,
+          "recall": 0.9303,
+          "brier": 0.0451,
+          "ece": 0.0201,
+          "conceptMasteryAccuracy": 0.8725,
+          "top1RootCauseAccuracy": 0.9333,
+          "taprootVsTruthR": 0.6486,
+          "traditionalVsTruthR": 0.4003,
+          "meanItemsAsked": 10.7033,
+          "hiddenStrugglersCaught": 0.3333
+        }
+      },
+      {
+        "id": "lambda-0.6",
+        "label": "Weaker misconception grip (λ 0.6)",
+        "description": "Learners who hold a misconception answer from it only 60% of the time (engine assumes 80%).",
+        "perDomain": [
+          {
+            "domainId": "math",
+            "f1": {
+              "adaptive": [
+                0.6938,
+                0.7825
+              ],
+              "fixed": [
+                0.3905,
+                0.5034
+              ],
+              "random": [
+                0.6292,
+                0.7428
+              ],
+              "balanced": [
+                0.6702,
+                0.7576
+              ]
+            },
+            "precision": 0.8657,
+            "recall": 0.7138,
+            "brier": 0.1157,
+            "ece": 0.0635,
+            "conceptMasteryAccuracy": 0.9015,
+            "top1RootCauseAccuracy": 0.87,
+            "taprootVsTruthR": 0.8329,
+            "traditionalVsTruthR": 0.5634,
+            "meanItemsAsked": 11.81,
+            "hiddenStrugglersCaught": 1
+          },
+          {
+            "domainId": "physics",
+            "f1": {
+              "adaptive": [
+                0.8047,
+                0.8657
+              ],
+              "fixed": [
+                0.7469,
+                0.7846
+              ],
+              "random": [
+                0.7191,
+                0.7728
+              ],
+              "balanced": [
+                0.7645,
+                0.8107
+              ]
+            },
+            "precision": 0.9146,
+            "recall": 0.8218,
+            "brier": 0.1064,
+            "ece": 0.0602,
+            "conceptMasteryAccuracy": 0.8379,
+            "top1RootCauseAccuracy": 0.9,
+            "taprootVsTruthR": 0.654,
+            "traditionalVsTruthR": 0.4145,
+            "meanItemsAsked": 11.55,
+            "hiddenStrugglersCaught": 0
+          },
+          {
+            "domainId": "biology",
+            "f1": {
+              "adaptive": [
+                0.8672,
+                0.9052
+              ],
+              "fixed": [
+                0.7743,
+                0.8421
+              ],
+              "random": [
+                0.807,
+                0.8659
+              ],
+              "balanced": [
+                0.8012,
+                0.8214
+              ]
+            },
+            "precision": 0.9329,
+            "recall": 0.8791,
+            "brier": 0.0731,
+            "ece": 0.0373,
+            "conceptMasteryAccuracy": 0.8718,
+            "top1RootCauseAccuracy": 0.97,
+            "taprootVsTruthR": 0.55,
+            "traditionalVsTruthR": 0.2316,
+            "meanItemsAsked": 10.62,
+            "hiddenStrugglersCaught": 0
+          }
+        ],
+        "mean": {
+          "f1": {
+            "adaptive": [
+              0.7886,
+              0.8511
+            ],
+            "fixed": [
+              0.6372,
+              0.71
+            ],
+            "random": [
+              0.7184,
+              0.7938
+            ],
+            "balanced": [
+              0.7453,
+              0.7966
+            ]
+          },
+          "precision": 0.9044,
+          "recall": 0.8049,
+          "brier": 0.0984,
+          "ece": 0.0537,
+          "conceptMasteryAccuracy": 0.8704,
+          "top1RootCauseAccuracy": 0.9133,
+          "taprootVsTruthR": 0.679,
+          "traditionalVsTruthR": 0.4032,
+          "meanItemsAsked": 11.3267,
+          "hiddenStrugglersCaught": 0.3333
+        }
+      },
+      {
+        "id": "lambda-0.95",
+        "label": "Stronger grip (λ 0.95)",
+        "description": "Learners answer from a held misconception 95% of the time (engine assumes 80%).",
+        "perDomain": [
+          {
+            "domainId": "math",
+            "f1": {
+              "adaptive": [
+                0.8702,
+                0.9154
+              ],
+              "fixed": [
+                0.511,
+                0.6352
+              ],
+              "random": [
+                0.7797,
+                0.8607
+              ],
+              "balanced": [
+                0.8411,
+                0.8923
+              ]
+            },
+            "precision": 0.8991,
+            "recall": 0.9323,
+            "brier": 0.0518,
+            "ece": 0.0263,
+            "conceptMasteryAccuracy": 0.8923,
+            "top1RootCauseAccuracy": 0.91,
+            "taprootVsTruthR": 0.8088,
+            "traditionalVsTruthR": 0.5151,
+            "meanItemsAsked": 11.64,
+            "hiddenStrugglersCaught": 1
+          },
+          {
+            "domainId": "physics",
+            "f1": {
+              "adaptive": [
+                0.9448,
+                0.9767
+              ],
+              "fixed": [
+                0.843,
+                0.8987
+              ],
+              "random": [
+                0.8414,
+                0.9054
+              ],
+              "balanced": [
+                0.9322,
+                0.9492
+              ]
+            },
+            "precision": 0.9684,
+            "recall": 0.9851,
+            "brier": 0.022,
+            "ece": 0.0258,
+            "conceptMasteryAccuracy": 0.835,
+            "top1RootCauseAccuracy": 0.94,
+            "taprootVsTruthR": 0.5784,
+            "traditionalVsTruthR": 0.4409,
+            "meanItemsAsked": 10.44,
+            "hiddenStrugglersCaught": 0
+          },
+          {
+            "domainId": "biology",
+            "f1": {
+              "adaptive": [
+                0.959,
+                0.9766
+              ],
+              "fixed": [
+                0.8438,
+                0.9252
+              ],
+              "random": [
+                0.9037,
+                0.9551
+              ],
+              "balanced": [
+                0.9202,
+                0.956
+              ]
+            },
+            "precision": 0.9806,
+            "recall": 0.9725,
+            "brier": 0.0206,
+            "ece": 0.0142,
+            "conceptMasteryAccuracy": 0.8764,
+            "top1RootCauseAccuracy": 0.99,
+            "taprootVsTruthR": 0.4525,
+            "traditionalVsTruthR": 0.2891,
+            "meanItemsAsked": 8.51,
+            "hiddenStrugglersCaught": 0
+          }
+        ],
+        "mean": {
+          "f1": {
+            "adaptive": [
+              0.9247,
+              0.9562
+            ],
+            "fixed": [
+              0.7326,
+              0.8197
+            ],
+            "random": [
+              0.8416,
+              0.9071
+            ],
+            "balanced": [
+              0.8978,
+              0.9325
+            ]
+          },
+          "precision": 0.9494,
+          "recall": 0.9633,
+          "brier": 0.0315,
+          "ece": 0.0221,
+          "conceptMasteryAccuracy": 0.8679,
+          "top1RootCauseAccuracy": 0.9467,
+          "taprootVsTruthR": 0.6132,
+          "traditionalVsTruthR": 0.415,
+          "meanItemsAsked": 10.1967,
+          "hiddenStrugglersCaught": 0.3333
+        }
+      },
+      {
+        "id": "slip-0.2",
+        "label": "Careless knowers (slip 0.2)",
+        "description": "Learners who know the concepts still pick a wrong option 20% of the time per tier (engine assumes 10%).",
+        "perDomain": [
+          {
+            "domainId": "math",
+            "f1": {
+              "adaptive": [
+                0.8019,
+                0.8744
+              ],
+              "fixed": [
+                0.4633,
+                0.5902
+              ],
+              "random": [
+                0.7113,
+                0.8161
+              ],
+              "balanced": [
+                0.769,
+                0.8331
+              ]
+            },
+            "precision": 0.8813,
+            "recall": 0.8677,
+            "brier": 0.0726,
+            "ece": 0.018,
+            "conceptMasteryAccuracy": 0.8831,
+            "top1RootCauseAccuracy": 0.87,
+            "taprootVsTruthR": 0.7906,
+            "traditionalVsTruthR": 0.467,
+            "meanItemsAsked": 11.74,
+            "hiddenStrugglersCaught": 0
+          },
+          {
+            "domainId": "physics",
+            "f1": {
+              "adaptive": [
+                0.904,
+                0.9488
+              ],
+              "fixed": [
+                0.8117,
+                0.863
+              ],
+              "random": [
+                0.7969,
+                0.845
+              ],
+              "balanced": [
+                0.8826,
+                0.9068
+              ]
+            },
+            "precision": 0.9572,
+            "recall": 0.9406,
+            "brier": 0.0441,
+            "ece": 0.0199,
+            "conceptMasteryAccuracy": 0.8307,
+            "top1RootCauseAccuracy": 0.91,
+            "taprootVsTruthR": 0.5934,
+            "traditionalVsTruthR": 0.394,
+            "meanItemsAsked": 11.15,
+            "hiddenStrugglersCaught": 0
+          },
+          {
+            "domainId": "biology",
+            "f1": {
+              "adaptive": [
+                0.9129,
+                0.9599
+              ],
+              "fixed": [
+                0.8266,
+                0.9021
+              ],
+              "random": [
+                0.8592,
+                0.9164
+              ],
+              "balanced": [
+                0.8818,
+                0.9249
+              ]
+            },
+            "precision": 0.9666,
+            "recall": 0.9533,
+            "brier": 0.0336,
+            "ece": 0.0173,
+            "conceptMasteryAccuracy": 0.8682,
+            "top1RootCauseAccuracy": 0.99,
+            "taprootVsTruthR": 0.4644,
+            "traditionalVsTruthR": 0.2157,
+            "meanItemsAsked": 9.5,
+            "hiddenStrugglersCaught": 0
+          }
+        ],
+        "mean": {
+          "f1": {
+            "adaptive": [
+              0.8729,
+              0.9277
+            ],
+            "fixed": [
+              0.7005,
+              0.7851
+            ],
+            "random": [
+              0.7891,
+              0.8592
+            ],
+            "balanced": [
+              0.8445,
+              0.8883
+            ]
+          },
+          "precision": 0.935,
+          "recall": 0.9205,
+          "brier": 0.0501,
+          "ece": 0.0184,
+          "conceptMasteryAccuracy": 0.8607,
+          "top1RootCauseAccuracy": 0.9233,
+          "taprootVsTruthR": 0.6161,
+          "traditionalVsTruthR": 0.3589,
+          "meanItemsAsked": 10.7967,
+          "hiddenStrugglersCaught": 0
+        }
+      },
+      {
+        "id": "flat-confidence",
+        "label": "Flatter confidence",
+        "description": "Every confidence distribution is pulled 60% toward uniform, so confidence says much less than the engine expects.",
+        "perDomain": [
+          {
+            "domainId": "math",
+            "f1": {
+              "adaptive": [
+                0.7718,
+                0.8326
+              ],
+              "fixed": [
+                0.4368,
+                0.561
+              ],
+              "random": [
+                0.657,
+                0.7553
+              ],
+              "balanced": [
+                0.7184,
+                0.7864
+              ]
+            },
+            "precision": 0.8471,
+            "recall": 0.8185,
+            "brier": 0.094,
+            "ece": 0.0344,
+            "conceptMasteryAccuracy": 0.8777,
+            "top1RootCauseAccuracy": 0.83,
+            "taprootVsTruthR": 0.7602,
+            "traditionalVsTruthR": 0.5451,
+            "meanItemsAsked": 11.84,
+            "hiddenStrugglersCaught": 1
+          },
+          {
+            "domainId": "physics",
+            "f1": {
+              "adaptive": [
+                0.8771,
+                0.9307
+              ],
+              "fixed": [
+                0.798,
+                0.8505
+              ],
+              "random": [
+                0.7822,
+                0.8241
+              ],
+              "balanced": [
+                0.8508,
+                0.8892
+              ]
+            },
+            "precision": 0.9307,
+            "recall": 0.9307,
+            "brier": 0.0602,
+            "ece": 0.0179,
+            "conceptMasteryAccuracy": 0.8271,
+            "top1RootCauseAccuracy": 0.88,
+            "taprootVsTruthR": 0.6131,
+            "traditionalVsTruthR": 0.405,
+            "meanItemsAsked": 11.42,
+            "hiddenStrugglersCaught": 0
+          },
+          {
+            "domainId": "biology",
+            "f1": {
+              "adaptive": [
+                0.9073,
+                0.9497
+              ],
+              "fixed": [
+                0.8017,
+                0.8752
+              ],
+              "random": [
+                0.8447,
+                0.9025
+              ],
+              "balanced": [
+                0.8593,
+                0.908
+              ]
+            },
+            "precision": 0.9659,
+            "recall": 0.9341,
+            "brier": 0.0442,
+            "ece": 0.018,
+            "conceptMasteryAccuracy": 0.8745,
+            "top1RootCauseAccuracy": 0.96,
+            "taprootVsTruthR": 0.4624,
+            "traditionalVsTruthR": 0.2508,
+            "meanItemsAsked": 10.12,
+            "hiddenStrugglersCaught": 0
+          }
+        ],
+        "mean": {
+          "f1": {
+            "adaptive": [
+              0.8521,
+              0.9043
+            ],
+            "fixed": [
+              0.6788,
+              0.7622
+            ],
+            "random": [
+              0.7613,
+              0.8273
+            ],
+            "balanced": [
+              0.8095,
+              0.8612
+            ]
+          },
+          "precision": 0.9146,
+          "recall": 0.8944,
+          "brier": 0.0661,
+          "ece": 0.0234,
+          "conceptMasteryAccuracy": 0.8598,
+          "top1RootCauseAccuracy": 0.89,
+          "taprootVsTruthR": 0.6119,
+          "traditionalVsTruthR": 0.4003,
+          "meanItemsAsked": 11.1267,
+          "hiddenStrugglersCaught": 0.3333
+        }
+      },
+      {
+        "id": "noise-10",
+        "label": "10% noise responders",
+        "description": "10% of learners click every tier uniformly at random (their true misconceptions are still scored).",
+        "perDomain": [
+          {
+            "domainId": "math",
+            "f1": {
+              "adaptive": [
+                0.772,
+                0.8571
+              ],
+              "fixed": [
+                0.4368,
+                0.556
+              ],
+              "random": [
+                0.6882,
+                0.7862
+              ],
+              "balanced": [
+                0.739,
+                0.8085
+              ]
+            },
+            "precision": 0.8852,
+            "recall": 0.8308,
+            "brier": 0.0843,
+            "ece": 0.0316,
+            "conceptMasteryAccuracy": 0.8762,
+            "top1RootCauseAccuracy": 0.83,
+            "taprootVsTruthR": 0.805,
+            "traditionalVsTruthR": 0.529,
+            "meanItemsAsked": 11.73,
+            "hiddenStrugglersCaught": 1
+          },
+          {
+            "domainId": "physics",
+            "f1": {
+              "adaptive": [
+                0.8549,
+                0.8995
+              ],
+              "fixed": [
+                0.7725,
+                0.8152
+              ],
+              "random": [
+                0.7709,
+                0.8124
+              ],
+              "balanced": [
+                0.8378,
+                0.8616
+              ]
+            },
+            "precision": 0.9382,
+            "recall": 0.8639,
+            "brier": 0.0849,
+            "ece": 0.0418,
+            "conceptMasteryAccuracy": 0.82,
+            "top1RootCauseAccuracy": 0.87,
+            "taprootVsTruthR": 0.5849,
+            "traditionalVsTruthR": 0.415,
+            "meanItemsAsked": 11.11,
+            "hiddenStrugglersCaught": 0
+          },
+          {
+            "domainId": "biology",
+            "f1": {
+              "adaptive": [
+                0.8908,
+                0.9294
+              ],
+              "fixed": [
+                0.8011,
+                0.8728
+              ],
+              "random": [
+                0.8274,
+                0.8804
+              ],
+              "balanced": [
+                0.8432,
+                0.8879
+              ]
+            },
+            "precision": 0.9564,
+            "recall": 0.9038,
+            "brier": 0.059,
+            "ece": 0.0299,
+            "conceptMasteryAccuracy": 0.8782,
+            "top1RootCauseAccuracy": 0.96,
+            "taprootVsTruthR": 0.4878,
+            "traditionalVsTruthR": 0.234,
+            "meanItemsAsked": 9.57,
+            "hiddenStrugglersCaught": 0
+          }
+        ],
+        "mean": {
+          "f1": {
+            "adaptive": [
+              0.8392,
+              0.8953
+            ],
+            "fixed": [
+              0.6701,
+              0.748
+            ],
+            "random": [
+              0.7622,
+              0.8263
+            ],
+            "balanced": [
+              0.8067,
+              0.8527
+            ]
+          },
+          "precision": 0.9266,
+          "recall": 0.8662,
+          "brier": 0.0761,
+          "ece": 0.0344,
+          "conceptMasteryAccuracy": 0.8581,
+          "top1RootCauseAccuracy": 0.8867,
+          "taprootVsTruthR": 0.6259,
+          "traditionalVsTruthR": 0.3927,
+          "meanItemsAsked": 10.8033,
+          "hiddenStrugglersCaught": 0.3333
+        }
+      },
+      {
+        "id": "item-heterogeneity",
+        "label": "Heterogeneous items",
+        "description": "Each item has its own slip (0.02–0.20) and misconception pull λ (0.60–0.97), mean-preserving; the engine assumes all items behave alike.",
+        "perDomain": [
+          {
+            "domainId": "math",
+            "f1": {
+              "adaptive": [
+                0.7769,
+                0.8648
+              ],
+              "fixed": [
+                0.4682,
+                0.608
+              ],
+              "random": [
+                0.7228,
+                0.8123
+              ],
+              "balanced": [
+                0.7328,
+                0.8167
+              ]
+            },
+            "precision": 0.8842,
+            "recall": 0.8462,
+            "brier": 0.0779,
+            "ece": 0.0196,
+            "conceptMasteryAccuracy": 0.8885,
+            "top1RootCauseAccuracy": 0.86,
+            "taprootVsTruthR": 0.8119,
+            "traditionalVsTruthR": 0.5643,
+            "meanItemsAsked": 11.81,
+            "hiddenStrugglersCaught": 0
+          },
+          {
+            "domainId": "physics",
+            "f1": {
+              "adaptive": [
+                0.8817,
+                0.9428
+              ],
+              "fixed": [
+                0.799,
+                0.8818
+              ],
+              "random": [
+                0.7822,
+                0.8505
+              ],
+              "balanced": [
+                0.8931,
+                0.9057
+              ]
+            },
+            "precision": 0.9475,
+            "recall": 0.9381,
+            "brier": 0.0507,
+            "ece": 0.0131,
+            "conceptMasteryAccuracy": 0.8436,
+            "top1RootCauseAccuracy": 0.93,
+            "taprootVsTruthR": 0.6547,
+            "traditionalVsTruthR": 0.4624,
+            "meanItemsAsked": 11.12,
+            "hiddenStrugglersCaught": 0
+          },
+          {
+            "domainId": "biology",
+            "f1": {
+              "adaptive": [
+                0.9121,
+                0.9468
+              ],
+              "fixed": [
+                0.8184,
+                0.8841
+              ],
+              "random": [
+                0.8596,
+                0.9209
+              ],
+              "balanced": [
+                0.8618,
+                0.9054
+              ]
+            },
+            "precision": 0.9657,
+            "recall": 0.9286,
+            "brier": 0.0446,
+            "ece": 0.0255,
+            "conceptMasteryAccuracy": 0.88,
+            "top1RootCauseAccuracy": 0.99,
+            "taprootVsTruthR": 0.5343,
+            "traditionalVsTruthR": 0.2974,
+            "meanItemsAsked": 9.88,
+            "hiddenStrugglersCaught": 0
+          }
+        ],
+        "mean": {
+          "f1": {
+            "adaptive": [
+              0.8569,
+              0.9181
+            ],
+            "fixed": [
+              0.6952,
+              0.7913
+            ],
+            "random": [
+              0.7882,
+              0.8612
+            ],
+            "balanced": [
+              0.8292,
+              0.8759
+            ]
+          },
+          "precision": 0.9325,
+          "recall": 0.9043,
+          "brier": 0.0577,
+          "ece": 0.0194,
+          "conceptMasteryAccuracy": 0.8707,
+          "top1RootCauseAccuracy": 0.9267,
+          "taprootVsTruthR": 0.667,
+          "traditionalVsTruthR": 0.4414,
+          "meanItemsAsked": 10.9367,
+          "hiddenStrugglersCaught": 0
+        }
+      },
+      {
+        "id": "population-shift",
+        "label": "Shifted population",
+        "description": "True misconception prevalences are shifted (logit + N(0, 0.8²) per misconception) and the mastery structure differs (pRoot 0.6, pBase 0.65, leak 0.25, κ 0.5).",
+        "perDomain": [
+          {
+            "domainId": "math",
+            "f1": {
+              "adaptive": [
+                0.7987,
+                0.8399
+              ],
+              "fixed": [
+                0.4046,
+                0.491
+              ],
+              "random": [
+                0.6784,
+                0.7641
+              ],
+              "balanced": [
+                0.7785,
+                0.8065
+              ]
+            },
+            "precision": 0.8439,
+            "recall": 0.836,
+            "brier": 0.0896,
+            "ece": 0.0482,
+            "conceptMasteryAccuracy": 0.8446,
+            "top1RootCauseAccuracy": 0.9192,
+            "taprootVsTruthR": 0.8244,
+            "traditionalVsTruthR": 0.6521,
+            "meanItemsAsked": 11.62,
+            "hiddenStrugglersCaught": 1
+          },
+          {
+            "domainId": "physics",
+            "f1": {
+              "adaptive": [
+                0.8786,
+                0.9269
+              ],
+              "fixed": [
+                0.8035,
+                0.8641
+              ],
+              "random": [
+                0.8062,
+                0.8614
+              ],
+              "balanced": [
+                0.8697,
+                0.9091
+              ]
+            },
+            "precision": 0.9167,
+            "recall": 0.9373,
+            "brier": 0.0619,
+            "ece": 0.0251,
+            "conceptMasteryAccuracy": 0.7593,
+            "top1RootCauseAccuracy": 0.99,
+            "taprootVsTruthR": 0.6327,
+            "traditionalVsTruthR": 0.5252,
+            "meanItemsAsked": 10.88,
+            "hiddenStrugglersCaught": 0
+          },
+          {
+            "domainId": "biology",
+            "f1": {
+              "adaptive": [
+                0.9121,
+                0.9421
+              ],
+              "fixed": [
+                0.7935,
+                0.8814
+              ],
+              "random": [
+                0.8875,
+                0.9207
+              ],
+              "balanced": [
+                0.8934,
+                0.9183
+              ]
+            },
+            "precision": 0.9435,
+            "recall": 0.9407,
+            "brier": 0.0429,
+            "ece": 0.022,
+            "conceptMasteryAccuracy": 0.8209,
+            "top1RootCauseAccuracy": 0.97,
+            "taprootVsTruthR": 0.5524,
+            "traditionalVsTruthR": 0.2707,
+            "meanItemsAsked": 9.36,
+            "hiddenStrugglersCaught": 0
+          }
+        ],
+        "mean": {
+          "f1": {
+            "adaptive": [
+              0.8631,
+              0.903
+            ],
+            "fixed": [
+              0.6672,
+              0.7455
+            ],
+            "random": [
+              0.7907,
+              0.8487
+            ],
+            "balanced": [
+              0.8472,
+              0.878
+            ]
+          },
+          "precision": 0.9014,
+          "recall": 0.9047,
+          "brier": 0.0648,
+          "ece": 0.0318,
+          "conceptMasteryAccuracy": 0.8083,
+          "top1RootCauseAccuracy": 0.9597,
+          "taprootVsTruthR": 0.6698,
+          "traditionalVsTruthR": 0.4827,
+          "meanItemsAsked": 10.62,
+          "hiddenStrugglersCaught": 0.3333
+        }
+      },
+      {
+        "id": "taught-class",
+        "label": "Realistic taught class",
+        "description": "Correlated learners after instruction (the generator behind the teacher dashboard): a per-learner ability factor (mean +0.8 SD) raises mastery and lowers misconception odds, classes of 28 share a misconception climate and peer groups, and every learner has their own slip, λ and over/under-confidence.",
+        "perDomain": [
+          {
+            "domainId": "math",
+            "f1": {
+              "adaptive": [
+                0.8699,
+                0.9101
+              ],
+              "fixed": [
+                0.4847,
+                0.6132
+              ],
+              "random": [
+                0.7181,
+                0.8264
+              ],
+              "balanced": [
+                0.7904,
+                0.8354
+              ]
+            },
+            "precision": 0.9234,
+            "recall": 0.8972,
+            "brier": 0.0475,
+            "ece": 0.0184,
+            "conceptMasteryAccuracy": 0.9092,
+            "top1RootCauseAccuracy": 0.9293,
+            "taprootVsTruthR": 0.9356,
+            "traditionalVsTruthR": 0.883,
+            "meanItemsAsked": 11.15,
+            "hiddenStrugglersCaught": 1
+          },
+          {
+            "domainId": "physics",
+            "f1": {
+              "adaptive": [
+                0.8892,
+                0.9297
+              ],
+              "fixed": [
+                0.7596,
+                0.8401
+              ],
+              "random": [
+                0.7813,
+                0.8281
+              ],
+              "balanced": [
+                0.8688,
+                0.883
+              ]
+            },
+            "precision": 0.9184,
+            "recall": 0.9412,
+            "brier": 0.0475,
+            "ece": 0.0153,
+            "conceptMasteryAccuracy": 0.8371,
+            "top1RootCauseAccuracy": 0.93,
+            "taprootVsTruthR": 0.8276,
+            "traditionalVsTruthR": 0.7385,
+            "meanItemsAsked": 10.94,
+            "hiddenStrugglersCaught": 1
+          },
+          {
+            "domainId": "biology",
+            "f1": {
+              "adaptive": [
+                0.9352,
+                0.9514
+              ],
+              "fixed": [
+                0.7864,
+                0.8739
+              ],
+              "random": [
+                0.8576,
+                0.9291
+              ],
+              "balanced": [
+                0.8655,
+                0.9239
+              ]
+            },
+            "precision": 0.9514,
+            "recall": 0.9514,
+            "brier": 0.03,
+            "ece": 0.0214,
+            "conceptMasteryAccuracy": 0.8764,
+            "top1RootCauseAccuracy": 0.9583,
+            "taprootVsTruthR": 0.8401,
+            "traditionalVsTruthR": 0.784,
+            "meanItemsAsked": 9.12,
+            "hiddenStrugglersCaught": 1
+          }
+        ],
+        "mean": {
+          "f1": {
+            "adaptive": [
+              0.8981,
+              0.9304
+            ],
+            "fixed": [
+              0.6769,
+              0.7757
+            ],
+            "random": [
+              0.7857,
+              0.8612
+            ],
+            "balanced": [
+              0.8416,
+              0.8808
+            ]
+          },
+          "precision": 0.9311,
+          "recall": 0.9299,
+          "brier": 0.0417,
+          "ece": 0.0184,
+          "conceptMasteryAccuracy": 0.8742,
+          "top1RootCauseAccuracy": 0.9392,
+          "taprootVsTruthR": 0.8678,
+          "traditionalVsTruthR": 0.8018,
+          "meanItemsAsked": 10.4033,
+          "hiddenStrugglersCaught": 1
+        }
+      },
+      {
+        "id": "combined",
+        "label": "Everything at once",
+        "description": "Shifted population + λ 0.65, slip 0.18, lapse 0.05, flatter confidence + 10% noise responders (a deliberately hostile stress test).",
+        "perDomain": [
+          {
+            "domainId": "math",
+            "f1": {
+              "adaptive": [
+                0.6571,
+                0.691
+              ],
+              "fixed": [
+                0.314,
+                0.3888
+              ],
+              "random": [
+                0.5323,
+                0.6151
+              ],
+              "balanced": [
+                0.6095,
+                0.6306
+              ]
+            },
+            "precision": 0.7683,
+            "recall": 0.6278,
+            "brier": 0.1591,
+            "ece": 0.0995,
+            "conceptMasteryAccuracy": 0.7669,
+            "top1RootCauseAccuracy": 0.7677,
+            "taprootVsTruthR": 0.6191,
+            "traditionalVsTruthR": 0.5299,
+            "meanItemsAsked": 11.9,
+            "hiddenStrugglersCaught": 1
+          },
+          {
+            "domainId": "physics",
+            "f1": {
+              "adaptive": [
+                0.7601,
+                0.7894
+              ],
+              "fixed": [
+                0.6969,
+                0.7337
+              ],
+              "random": [
+                0.6723,
+                0.7384
+              ],
+              "balanced": [
+                0.6964,
+                0.7606
+              ]
+            },
+            "precision": 0.8371,
+            "recall": 0.7469,
+            "brier": 0.1639,
+            "ece": 0.1101,
+            "conceptMasteryAccuracy": 0.735,
+            "top1RootCauseAccuracy": 0.84,
+            "taprootVsTruthR": 0.5711,
+            "traditionalVsTruthR": 0.5105,
+            "meanItemsAsked": 11.71,
+            "hiddenStrugglersCaught": 0
+          },
+          {
+            "domainId": "biology",
+            "f1": {
+              "adaptive": [
+                0.8161,
+                0.8442
+              ],
+              "fixed": [
+                0.6948,
+                0.7443
+              ],
+              "random": [
+                0.7536,
+                0.7692
+              ],
+              "balanced": [
+                0.7524,
+                0.7905
+              ]
+            },
+            "precision": 0.8885,
+            "recall": 0.8042,
+            "brier": 0.1197,
+            "ece": 0.0825,
+            "conceptMasteryAccuracy": 0.8009,
+            "top1RootCauseAccuracy": 0.87,
+            "taprootVsTruthR": 0.477,
+            "traditionalVsTruthR": 0.1646,
+            "meanItemsAsked": 10.73,
+            "hiddenStrugglersCaught": 0
+          }
+        ],
+        "mean": {
+          "f1": {
+            "adaptive": [
+              0.7444,
+              0.7749
+            ],
+            "fixed": [
+              0.5686,
+              0.6223
+            ],
+            "random": [
+              0.6527,
+              0.7076
+            ],
+            "balanced": [
+              0.6861,
+              0.7272
+            ]
+          },
+          "precision": 0.8313,
+          "recall": 0.7263,
+          "brier": 0.1476,
+          "ece": 0.0974,
+          "conceptMasteryAccuracy": 0.7676,
+          "top1RootCauseAccuracy": 0.8259,
+          "taprootVsTruthR": 0.5557,
+          "traditionalVsTruthR": 0.4017,
+          "meanItemsAsked": 11.4467,
+          "hiddenStrugglersCaught": 0.3333
+        }
+      }
+    ]
+  }
+}

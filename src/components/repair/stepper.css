@@ -1,0 +1,86 @@
+/* Stepper (lab + trail variants). Prefix: rpr-steps */
+.rpr-steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+.rpr-steps__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+.rpr-steps__item:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  min-width: 12px;
+  margin: 0 var(--s-2);
+  border-radius: 2px;
+  background: var(--line);
+  transition: background var(--t-med) var(--ease);
+}
+.rpr-steps__item.is-done:not(:last-child)::after { background: var(--leaf); }
+.rpr-steps__item:last-child { flex: 0 0 auto; }
+.rpr-steps__label { white-space: nowrap; }
+
+/* lab variant */
+.rpr-steps--lab .rpr-steps__dot {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--muted);
+  transition: background var(--t-med) var(--ease), border-color var(--t-med), color var(--t-med), transform var(--t-med) var(--ease);
+}
+.rpr-steps--lab .is-current { color: var(--ink); }
+.rpr-steps--lab .is-current .rpr-steps__dot {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--leaf) 18%, transparent);
+}
+.rpr-steps--lab .is-done { color: var(--ink-soft); }
+.rpr-steps--lab .is-done .rpr-steps__dot { border-color: var(--leaf); background: var(--leaf); color: #fff; }
+.rpr-steps__mobile { display: none; margin: var(--s-2) 0 0; font-size: var(--fs-sm); color: var(--ink-soft); }
+
+@media (max-width: 640px) {
+  .rpr-steps--lab .rpr-steps__label { display: none; }
+  .rpr-steps--lab .rpr-steps__mobile { display: block; }
+  .rpr-steps--lab .rpr-steps__item:not(:last-child)::after { margin: 0 var(--s-1); }
+}
+
+/* trail variant */
+.rpr-steps--trail .rpr-steps__item { font-size: var(--fs-xs); gap: 6px; letter-spacing: 0.02em; }
+.rpr-steps--trail .rpr-steps__item:not(:last-child)::after { height: 1.5px; margin: 0 var(--s-2); }
+.rpr-steps--trail .rpr-steps__dot {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: #fff;
+}
+.rpr-steps--trail .is-current { color: var(--ink); }
+.rpr-steps--trail .is-current .rpr-steps__dot { border: 4px solid var(--root); background: var(--surface); }
+.rpr-steps--trail .is-done { color: var(--ink-soft); }
+.rpr-steps--trail .is-done .rpr-steps__dot { background: var(--leaf); border-color: var(--leaf); }
+@media (max-width: 560px) {
+  .rpr-steps--trail .rpr-steps__item:not(.is-current) .rpr-steps__label { display: none; }
+}

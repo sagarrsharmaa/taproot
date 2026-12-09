@@ -1,0 +1,307 @@
+/* labs-physics-a — ice puck, fan cart, truck vs. car. Prefix: .pa- */
+
+.pa-lab {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+.pa-scene {
+  position: relative;
+  width: 100%;
+  line-height: 0;
+}
+.pa-scene > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+}
+
+/* Stage overlay badges (slow motion, status) */
+.pa-badge {
+  position: absolute;
+  top: var(--s-3);
+  left: var(--s-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(29, 42, 34, 0.86);
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  pointer-events: none;
+  animation: pa-fade-in var(--t-med) var(--ease) both;
+}
+.pa-badge--right { left: auto; right: var(--s-3); }
+.pa-badge__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c-misconception);
+  animation: pa-pulse 1.1s ease-in-out infinite;
+}
+
+/* Stage caption legend */
+.pa-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  line-height: 1.4;
+}
+.pa-caption__item { display: inline-flex; align-items: center; gap: 6px; }
+.pa-caption svg { display: inline-block; width: auto; flex: none; }
+
+/* Panel: graph + readouts */
+.pa-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: var(--s-4);
+  align-items: start;
+}
+.pa-panel--even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@container (max-width: 700px) {
+  .pa-panel,
+  .pa-panel--even { grid-template-columns: minmax(0, 1fr); }
+}
+
+.pa-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s-3) var(--s-4) var(--s-3);
+  min-width: 0;
+}
+.pa-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  margin-bottom: var(--s-2);
+}
+.pa-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--ink);
+}
+.pa-card__sub { font-size: var(--fs-xs); color: var(--muted); }
+
+.pa-chart { width: 100%; line-height: 0; }
+.pa-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pa-chart__empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: var(--s-3);
+  text-align: center;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  color: var(--muted);
+  font-family: var(--font-body);
+}
+
+.pa-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.pa-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.pa-legend__swatch {
+  display: inline-block;
+  width: 20px;
+  height: 0;
+  border-top-width: 3px;
+}
+
+.pa-readouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  align-content: start;
+}
+.pa-readouts .sk-readout { min-width: 0; }
+.pa-readouts .sk-readout__value { font-size: var(--fs-md); white-space: nowrap; }
+@container (max-width: 700px) {
+  .pa-readouts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (max-width: 420px) {
+  .pa-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* The a = F ÷ m equation strip */
+.pa-eq {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  font-size: var(--fs-sm);
+}
+.pa-eq__term { display: inline-flex; flex-direction: column; line-height: 1.15; }
+.pa-eq__term small {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  font-weight: 650;
+}
+.pa-eq__term b { font-family: var(--font-mono); font-weight: 600; font-size: var(--fs-md); }
+.pa-eq__op { color: var(--muted); font-size: var(--fs-lg); padding: 0 2px; }
+@container (max-width: 420px) {
+  .pa-eq { gap: 4px; padding: var(--s-2); }
+  .pa-eq__term b { font-size: var(--fs-sm); }
+  .pa-eq__term small { font-size: 0.62rem; }
+}
+
+.pa-finding {
+  margin: var(--s-2) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+.pa-finding b { color: var(--ink); }
+
+.pa-linkbtn {
+  border: 0;
+  background: none;
+  padding: 2px 4px;
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--leaf);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.pa-linkbtn:disabled { color: var(--muted); cursor: not-allowed; text-decoration: none; }
+
+.pa-btnrow { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; }
+
+/* Crash readout cards */
+.pa-vehicles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+.pa-veh {
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  border-top: 4px solid var(--pa-veh, var(--ink));
+  padding: var(--s-2) var(--s-3);
+  min-width: 0;
+}
+.pa-veh__name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-md);
+}
+.pa-veh dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; font-size: var(--fs-sm); }
+.pa-veh dt { color: var(--muted); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.05em; align-self: center; }
+.pa-veh dd { margin: 0; font-family: var(--font-mono); font-weight: 600; text-align: right; white-space: nowrap; }
+.pa-veh dd small { font-weight: 500; color: var(--muted); }
+.pa-veh__jolt {
+  margin-top: 6px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--bg-deep);
+  overflow: hidden;
+}
+.pa-veh__jolt > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pa-veh, var(--ink));
+  transition: width var(--t-fast) linear;
+}
+@container (max-width: 380px) {
+  .pa-veh dl { grid-template-columns: 1fr; }
+  .pa-veh dd { text-align: left; }
+}
+
+.pa-presets { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pa-presets__label {
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-right: 2px;
+}
+.pa-chip {
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--r-pill);
+  padding: 4px 12px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+.pa-chip:hover:not(:disabled) { border-color: var(--leaf); }
+.pa-chip[aria-pressed='true'] { background: var(--leaf-wash); border-color: var(--leaf); }
+.pa-chip:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.pa-scrub {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: var(--s-2);
+}
+.pa-scrub input[type='range'] { width: 100%; accent-color: var(--ink); }
+
+.pa-goal {
+  animation: pa-pop 520ms var(--ease) both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pa-mirror { transition: transform 700ms var(--ease); }
+
+.pa-sr-table { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+@keyframes pa-fade-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes pa-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes pa-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  60% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pa-badge, .pa-goal, .pa-badge__dot { animation: none; }
+  .pa-mirror, .pa-veh__jolt > span { transition: none; }
+}
+
+/* SimKit's veil, adapted for narrow stages inside these labs */
+.pa-lab .sk-veil {
+  white-space: normal;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  text-align: center;
+  line-height: 1.35;
+  border-radius: 14px;
+}
+.pa-veil-low .sk-veil { top: 66px; }
+.pa-lab input[type='range'] { margin-left: 0; margin-right: 0; }

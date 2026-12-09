@@ -1,0 +1,62 @@
+/* Regrowth scene. Prefix: rpr-regrow */
+.rpr-regrow { display: block; width: 100%; height: auto; max-width: 360px; margin: 0 auto; }
+
+.rpr-regrow__rot circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rpr-regrow-rot 1100ms var(--ease) 300ms both;
+}
+.rpr-regrow__roots path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: rpr-regrow-draw 1000ms var(--ease) 700ms both;
+}
+.rpr-regrow__stem {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: rpr-regrow-draw 900ms var(--ease) 1500ms both;
+}
+.rpr-regrow__leaf { transform-box: view-box; opacity: 0; }
+.rpr-regrow__leaf--l { transform-origin: 160px 74px; animation: rpr-regrow-leaf 650ms cubic-bezier(0.3, 1.5, 0.5, 1) 2100ms both; }
+.rpr-regrow__leaf--r { transform-origin: 160px 64px; animation: rpr-regrow-leaf 650ms cubic-bezier(0.3, 1.5, 0.5, 1) 2300ms both; }
+.rpr-regrow__bud { transform-box: view-box; transform-origin: 160px 50px; animation: rpr-regrow-leaf 600ms cubic-bezier(0.3, 1.5, 0.5, 1) 2550ms both; }
+.rpr-regrow__sparks path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rpr-regrow-spark 1400ms ease-in-out 2600ms both;
+}
+.rpr-regrow__sparks path:nth-child(2) { animation-delay: 2800ms; }
+.rpr-regrow__sparks path:nth-child(3) { animation-delay: 3000ms; }
+
+/* still regrowing: rot shrinks but doesn't fully vanish */
+.rpr-regrow.is-growing .rpr-regrow__rot circle { animation-name: rpr-regrow-rot-half; }
+
+@keyframes rpr-regrow-rot {
+  0% { opacity: 1; transform: scale(1); }
+  30% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0; transform: scale(0.2); }
+}
+@keyframes rpr-regrow-rot-half {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.45; transform: scale(0.55); }
+}
+@keyframes rpr-regrow-draw { to { stroke-dashoffset: 0; } }
+@keyframes rpr-regrow-leaf {
+  from { opacity: 0; transform: scale(0.1); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rpr-regrow-spark {
+  0% { opacity: 0; transform: scale(0.2); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0.85; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rpr-regrow * { animation: none !important; }
+  .rpr-regrow__rot circle { opacity: 0; }
+  .rpr-regrow.is-growing .rpr-regrow__rot circle { opacity: 0.45; transform: scale(0.55); }
+  .rpr-regrow__roots path,
+  .rpr-regrow__stem { stroke-dashoffset: 0; }
+  .rpr-regrow__leaf,
+  .rpr-regrow__sparks path { opacity: 1; }
+}

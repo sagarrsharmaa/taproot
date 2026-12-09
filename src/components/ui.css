@@ -1,0 +1,92 @@
+/* Buttons */
+.tr-btn {
+  --btn-bg: var(--forest);
+  --btn-fg: #fff;
+  --btn-bd: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  border: 1.5px solid var(--btn-bd);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), background var(--t-fast);
+  white-space: nowrap;
+}
+.tr-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: var(--shadow-2); color: var(--btn-fg); }
+.tr-btn:active:not(:disabled) { transform: translateY(0); }
+.tr-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.tr-btn--sm { padding: 6px 14px; font-size: var(--fs-sm); }
+.tr-btn--md { padding: 10px 20px; font-size: var(--fs-md); }
+.tr-btn--lg { padding: 14px 28px; font-size: var(--fs-lg); }
+/* Comfortable tap targets on touch screens. */
+@media (pointer: coarse) {
+  .tr-btn--sm { min-height: 40px; }
+}
+.tr-btn--primary { --btn-bg: var(--forest); --btn-fg: #fff; }
+.tr-btn--primary:hover:not(:disabled) { --btn-bg: #285038; }
+.tr-btn--secondary { --btn-bg: var(--surface); --btn-fg: var(--ink); --btn-bd: var(--line-strong); }
+.tr-btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink-soft); --btn-bd: transparent; }
+.tr-btn--ghost:hover:not(:disabled) { --btn-bg: var(--bg-deep); box-shadow: none; }
+.tr-btn--danger { --btn-bg: color-mix(in srgb, var(--c-misconception) 88%, black); --btn-fg: #fff; }
+.tr-btn--root { --btn-bg: var(--root); --btn-fg: #1d1309; }
+
+/* Cards */
+.tr-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+  box-shadow: var(--shadow-1);
+}
+.tr-card--leaf { background: var(--leaf-wash); border-color: #cfe6cb; }
+.tr-card--root { background: var(--root-wash); border-color: #ecd6b4; }
+.tr-card--alert { background: var(--c-misconception-wash); border-color: #f0c4ca; }
+.tr-card--soil { background: var(--soil); color: var(--soil-ink); border-color: var(--soil-2); }
+.tr-card--soil h1, .tr-card--soil h2, .tr-card--soil h3, .tr-card--soil h4 { color: var(--soil-ink); }
+
+/* Pill */
+.tr-pill {
+  --pill: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 650;
+  /* Darken the hue for text so every class/domain colour clears 4.5:1 on its own wash. */
+  color: color-mix(in srgb, var(--pill) 58%, black);
+  background: color-mix(in srgb, var(--pill) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pill) 30%, transparent);
+  white-space: nowrap;
+}
+
+/* Progress */
+.tr-progress {
+  height: 8px;
+  background: var(--bg-deep);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+.tr-progress__fill {
+  height: 100%;
+  background: var(--leaf);
+  border-radius: var(--r-pill);
+  transition: width var(--t-med) var(--ease);
+}
+
+/* Rich text */
+.tr-rich p:last-child { margin-bottom: 0; }
+
+/* Figure */
+.tr-figure { margin: var(--s-4) 0; }
+.tr-figure__svg { display: flex; justify-content: center; color: var(--ink); }
+.tr-figure__svg svg { max-width: 100%; height: auto; max-height: 260px; }
+.tr-figure figcaption { font-size: var(--fs-sm); color: var(--muted); text-align: center; margin-top: var(--s-2); }
+
+.tr-section-header { margin-bottom: var(--s-5); }
