@@ -125,10 +125,6 @@ docs/          documentation (below)
 
 Taproot has no accounts, no server and no analytics, and it makes no third-party requests unless you switch Claude on. Sessions are saved only in your browser's localStorage, and **My roots → Clear history** deletes them. Teacher imports are read locally and held only in that browser tab, so a reload clears them. Exports are files you choose to share, and the student name is optional. With Claude switched on, only what Claude needs is sent to Anthropic under your key: the text a learner types to Sprout or as a free-text reason, plus the question and misconception being discussed. A name or session ID is never sent. **Settings → Forget this key** removes the key.
 
-## How it was built
-
-A human directed a manager agent that coordinated about two dozen specialized Claude Code agents: content authors and adversarial reviewers for each subject, builders for the engine, labs, interface and AI layer, a research verifier, an evaluator, QA agents and a writer. They worked in parallel from written contracts ([docs/CONTRACTS.md](docs/CONTRACTS.md)) behind automated gates: unit tests, the content validator, strict TypeScript, and tests before every deploy. Adversarial reviewers found 141 failures in the misconception-detection patterns, and all were fixed before release.
-
 ## License
 
 [MIT](LICENSE)
